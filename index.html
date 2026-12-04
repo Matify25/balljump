@@ -1,0 +1,575 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Datenschutzerklärung für die Android-App Ball Jump.">
+<meta name="robots" content="index, follow">
+<title>Ball Jump Datenschutz</title>
+
+<style>
+  /* ---- Tokens -------------------------------------------------------------
+     Light is the complete palette on bare :root. The two dark blocks redefine
+     only tokens, so an explicit choice wins in either direction and the
+     un-stamped "system" state still resolves a full set.                     */
+  :root {
+    --ground: #F5F8FC;
+    --surface: #FFFFFF;
+    --surface-sunk: #EDF2F9;
+    --ink: #101A2B;
+    --ink-muted: #56678033;
+    --muted: #55677F;
+    --accent: #0B6FA4;
+    --accent-soft: #E4F1F9;
+    --line: #DBE4F0;
+    --shadow: 0 1px 2px rgba(16, 26, 43, .05), 0 8px 24px -12px rgba(16, 26, 43, .18);
+  }
+  :root:not([data-theme="light"]) {
+    color-scheme: light;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      color-scheme: dark;
+      --ground: #0A1120;
+      --surface: #121B2C;
+      --surface-sunk: #0E1626;
+      --ink: #E9EFF9;
+      --muted: #93A6C2;
+      --accent: #63CFF8;
+      --accent-soft: #14293A;
+      --line: #23314A;
+      --shadow: 0 1px 2px rgba(0, 0, 0, .4), 0 8px 24px -12px rgba(0, 0, 0, .7);
+    }
+  }
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+    --ground: #0A1120;
+    --surface: #121B2C;
+    --surface-sunk: #0E1626;
+    --ink: #E9EFF9;
+    --muted: #93A6C2;
+    --accent: #63CFF8;
+    --accent-soft: #14293A;
+    --line: #23314A;
+    --shadow: 0 1px 2px rgba(0, 0, 0, .4), 0 8px 24px -12px rgba(0, 0, 0, .7);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    background: var(--ground);
+    color: var(--ink);
+    font-family: "Source Serif 4", Georgia, "Times New Roman", serif;
+    font-size: 17px;
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px 96px; }
+
+  /* ---- Masthead --------------------------------------------------------- */
+  header.masthead {
+    border-bottom: 1px solid var(--line);
+    margin-bottom: 40px;
+    padding: 40px 0 28px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    align-items: flex-end;
+    justify-content: space-between;
+  }
+  .eyebrow {
+    font-family: Archivo, system-ui, sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin: 0 0 10px;
+  }
+  h1 {
+    font-family: Archivo, system-ui, sans-serif;
+    font-weight: 700;
+    font-size: clamp(30px, 5vw, 44px);
+    line-height: 1.1;
+    letter-spacing: -.02em;
+    margin: 0;
+    text-wrap: balance;
+  }
+  .meta {
+    font-family: "IBM Plex Mono", ui-monospace, monospace;
+    font-size: 13px;
+    color: var(--muted);
+    margin: 12px 0 0;
+  }
+
+  .langswitch { display: flex; gap: 4px; background: var(--surface-sunk); border: 1px solid var(--line); border-radius: 999px; padding: 4px; }
+  .langswitch button {
+    font-family: Archivo, system-ui, sans-serif;
+    font-size: 13px; font-weight: 600; letter-spacing: .04em;
+    border: 0; background: transparent; color: var(--muted);
+    padding: 7px 16px; border-radius: 999px; cursor: pointer;
+  }
+  .langswitch button[aria-pressed="true"] { background: var(--surface); color: var(--ink); box-shadow: var(--shadow); }
+  .langswitch button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+  /* ---- Two-column document ---------------------------------------------- */
+  .doc { display: grid; grid-template-columns: 1fr; gap: 40px; }
+  @media (min-width: 900px) {
+    .doc { grid-template-columns: 228px minmax(0, 1fr); gap: 56px; align-items: start; }
+    nav.toc { position: sticky; top: 24px; }
+  }
+
+  nav.toc ol { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 2px; counter-reset: toc; }
+  nav.toc a {
+    font-family: Archivo, system-ui, sans-serif;
+    font-size: 13.5px; line-height: 1.4;
+    color: var(--muted); text-decoration: none;
+    display: flex; gap: 10px; padding: 7px 10px; border-radius: 7px;
+    border-left: 2px solid transparent;
+  }
+  nav.toc a::before {
+    counter-increment: toc; content: counter(toc);
+    font-family: "IBM Plex Mono", monospace; font-size: 11.5px;
+    opacity: .55; padding-top: 2px;
+  }
+  nav.toc a:hover { color: var(--ink); background: var(--surface-sunk); }
+  nav.toc a:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+
+  /* ---- At a glance ------------------------------------------------------- */
+  .glance {
+    background: var(--surface); border: 1px solid var(--line); border-radius: 14px;
+    padding: 24px 26px; box-shadow: var(--shadow); margin: 0 0 44px;
+  }
+  .glance h2 {
+    font-family: Archivo, system-ui, sans-serif; font-size: 12px; font-weight: 600;
+    letter-spacing: .14em; text-transform: uppercase; color: var(--muted);
+    margin: 0 0 16px;
+  }
+  .glance ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 14px; }
+  .glance li { display: flex; gap: 13px; align-items: flex-start; line-height: 1.55; }
+  .tick {
+    flex: none; width: 21px; height: 21px; margin-top: 3px; border-radius: 6px;
+    background: var(--accent-soft); color: var(--accent);
+    display: grid; place-items: center; font-size: 12px; font-weight: 700;
+    font-family: Archivo, system-ui, sans-serif;
+  }
+
+  /* ---- Sections ---------------------------------------------------------- */
+  section { scroll-margin-top: 24px; padding-top: 8px; }
+  section + section { margin-top: 44px; border-top: 1px solid var(--line); padding-top: 40px; }
+  h2.rule {
+    font-family: Archivo, system-ui, sans-serif; font-weight: 600;
+    font-size: 23px; line-height: 1.25; letter-spacing: -.01em;
+    margin: 0 0 16px; display: flex; gap: 14px; align-items: baseline;
+    text-wrap: balance;
+  }
+  h2.rule .num {
+    font-family: "IBM Plex Mono", monospace; font-size: 13px; font-weight: 500;
+    color: var(--accent); flex: none; padding-top: 2px;
+  }
+  h3 {
+    font-family: Archivo, system-ui, sans-serif; font-weight: 600; font-size: 15.5px;
+    letter-spacing: .01em; margin: 26px 0 8px; color: var(--ink);
+  }
+  p { margin: 0 0 14px; max-width: 66ch; }
+  section ul, section ol { max-width: 66ch; margin: 0 0 14px; padding-left: 22px; }
+  section li { margin-bottom: 7px; }
+  a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: 2px; }
+  a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 2px; }
+  code {
+    font-family: "IBM Plex Mono", ui-monospace, monospace; font-size: .86em;
+    background: var(--surface-sunk); border: 1px solid var(--line);
+    padding: 1px 6px; border-radius: 5px;
+  }
+
+  .datatable { width: 100%; border-collapse: collapse; margin: 4px 0 18px; font-size: 15px; }
+  .tablewrap { overflow-x: auto; }
+  .datatable th, .datatable td { text-align: left; padding: 10px 14px 10px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+  .datatable th {
+    font-family: Archivo, system-ui, sans-serif; font-size: 11.5px; font-weight: 600;
+    letter-spacing: .1em; text-transform: uppercase; color: var(--muted);
+  }
+  .datatable td:first-child { font-family: "IBM Plex Mono", monospace; font-size: 13px; white-space: nowrap; padding-right: 22px; }
+
+  .callout {
+    background: var(--accent-soft); border: 1px solid var(--line);
+    border-left: 3px solid var(--accent);
+    border-radius: 0 10px 10px 0; padding: 16px 20px; margin: 18px 0;
+  }
+  .callout p:last-child { margin-bottom: 0; }
+  .callout strong { font-family: Archivo, system-ui, sans-serif; font-size: 14px; letter-spacing: .01em; }
+
+  footer.foot {
+    margin-top: 56px; padding-top: 24px; border-top: 1px solid var(--line);
+    font-size: 14px; color: var(--muted); max-width: 66ch;
+  }
+
+  /* ---- Language switching ------------------------------------------------ */
+  :root[data-lang="de"] [lang="en"] { display: none; }
+  :root[data-lang="en"] [lang="de"] { display: none; }
+
+  @media (prefers-reduced-motion: reduce) {
+    * { animation: none !important; transition: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <header class="masthead">
+    <div>
+      <p class="eyebrow"><span lang="de">Datenschutzerklärung</span><span lang="en">Privacy Policy</span></p>
+      <h1>Ball Jump</h1>
+      <p class="meta">com.matthiasfischer.balljump &middot; <span lang="de">Stand</span><span lang="en">Version</span> 2026-12-04</p>
+    </div>
+    <div class="langswitch" role="group" aria-label="Sprache / Language">
+      <button type="button" id="btn-de" aria-pressed="true">Deutsch</button>
+      <button type="button" id="btn-en" aria-pressed="false">English</button>
+    </div>
+  </header>
+
+  <div class="doc">
+    <nav class="toc" aria-label="Inhalt">
+      <ol>
+        <li><a href="#s1"><span lang="de">Wer verantwortlich ist</span><span lang="en">Who is responsible</span></a></li>
+        <li><a href="#s2"><span lang="de">Daten auf deinem Gerät</span><span lang="en">Data on your device</span></a></li>
+        <li><a href="#s3"><span lang="de">Google-Konto</span><span lang="en">Google account</span></a></li>
+        <li><a href="#s4"><span lang="de">Werbung</span><span lang="en">Advertising</span></a></li>
+        <li><a href="#s5"><span lang="de">In-App-Käufe</span><span lang="en">In-app purchases</span></a></li>
+        <li><a href="#s6"><span lang="de">Einwilligung ändern</span><span lang="en">Changing your consent</span></a></li>
+        <li><a href="#s7"><span lang="de">Berechtigungen</span><span lang="en">Permissions</span></a></li>
+        <li><a href="#s8"><span lang="de">Was wir nicht tun</span><span lang="en">What we don't do</span></a></li>
+        <li><a href="#s9"><span lang="de">Kinder</span><span lang="en">Children</span></a></li>
+        <li><a href="#s10"><span lang="de">Deine Rechte</span><span lang="en">Your rights</span></a></li>
+        <li><a href="#s11"><span lang="de">Daten löschen</span><span lang="en">Deleting your data</span></a></li>
+        <li><a href="#s12"><span lang="de">Änderungen</span><span lang="en">Changes</span></a></li>
+      </ol>
+    </nav>
+
+    <main>
+      <div class="glance">
+        <h2><span lang="de">Auf einen Blick</span><span lang="en">At a glance</span></h2>
+        <ul>
+          <li>
+            <span class="tick" aria-hidden="true">✓</span>
+            <span>
+              <span lang="de">Ohne Anmeldung bleibt alles auf deinem Gerät. Highscore, Münzen und Skins liegen lokal und gehen an niemanden.</span>
+              <span lang="en">Without signing in, everything stays on your device. High score, coins and skins are local and go to nobody.</span>
+            </span>
+          </li>
+          <li>
+            <span class="tick" aria-hidden="true">✓</span>
+            <span>
+              <span lang="de">Die Google-Anmeldung ist freiwillig. Meldest du dich an, wird dein Fortschritt zusätzlich in deinem Google-Konto gesichert, damit er ein Gerät überlebt.</span>
+              <span lang="en">Signing in with Google is optional. If you do, your progress is additionally backed up to your Google account so it survives a device.</span>
+            </span>
+          </li>
+          <li>
+            <span class="tick" aria-hidden="true">✓</span>
+            <span>
+              <span lang="de">Werbung und Käufe laufen über Google. Google AdMob blendet Anzeigen ein und verarbeitet dafür Daten, Google Play wickelt Käufe ab.</span>
+              <span lang="en">Ads and purchases go through Google. Google AdMob serves the ads and processes data to do so, and Google Play handles purchases.</span>
+            </span>
+          </li>
+        </ul>
+      </div>
+
+      <section id="s1">
+        <h2 class="rule"><span class="num">01</span><span><span lang="de">Wer verantwortlich ist</span><span lang="en">Who is responsible</span></span></h2>
+        <p>
+          <span lang="de">Verantwortlich für die Datenverarbeitung in dieser App ist:</span>
+          <span lang="en">The party responsible for data processing in this app is:</span>
+        </p>
+        <p>
+          <strong>Matthias Fischer (Matify Games)</strong><br>
+          <span lang="de">E-Mail:</span><span lang="en">Email:</span>
+          <a href="mailto:support@matifyapps.de">support@matifyapps.de</a>
+        </p>
+        <p>
+          <span lang="de">Diese Erklärung gilt für die Android-App <em>Ball Jump</em> (Paket <code>com.matthiasfischer.balljump</code>) und für keine andere Anwendung.</span>
+          <span lang="en">This policy covers the Android app <em>Ball Jump</em> (package <code>com.matthiasfischer.balljump</code>) and no other application.</span>
+        </p>
+      </section>
+
+      <section id="s2">
+        <h2 class="rule"><span class="num">02</span><span><span lang="de">Daten auf deinem Gerät</span><span lang="en">Data on your device</span></span></h2>
+        <p>
+          <span lang="de">Ball Jump legt deinen Fortschritt in einer Datei im privaten Speicherbereich der App ab. Solange du dich nicht mit Google anmeldest, verlässt diese Datei dein Gerät nicht. Wir haben keinen Zugriff darauf und erhalten davon nichts.</span>
+          <span lang="en">Ball Jump keeps your progress in a file inside the app's private storage. As long as you do not sign in with Google, that file does not leave your device. We have no access to it and receive none of it.</span>
+        </p>
+        <div class="tablewrap">
+          <table class="datatable">
+            <thead>
+              <tr>
+                <th><span lang="de">Gespeichert</span><span lang="en">Stored</span></th>
+                <th><span lang="de">Wofür</span><span lang="en">Purpose</span></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><span lang="de">Highscore, Distanz, Läufe</span><span lang="en">High score, distance, runs</span></td>
+                <td><span lang="de">Damit dein Rekord beim nächsten Start noch da ist.</span><span lang="en">So your record is still there next time you play.</span></td>
+              </tr>
+              <tr>
+                <td><span lang="de">Münzen</span><span lang="en">Coins</span></td>
+                <td><span lang="de">Die Währung, mit der Skins gekauft werden.</span><span lang="en">The currency skins are bought with.</span></td>
+              </tr>
+              <tr>
+                <td><span lang="de">Freigeschaltete Skins</span><span lang="en">Unlocked skins</span></td>
+                <td><span lang="de">Welche Bälle dir gehören und welcher ausgewählt ist.</span><span lang="en">Which balls you own and which one is selected.</span></td>
+              </tr>
+              <tr>
+                <td><span lang="de">Werbefortschritt</span><span lang="en">Ad progress</span></td>
+                <td><span lang="de">Wie viele der drei Videos für einen Skin du schon gesehen hast.</span><span lang="en">How many of the three videos for a skin you have watched.</span></td>
+              </tr>
+              <tr>
+                <td><span lang="de">Einstellungen</span><span lang="en">Settings</span></td>
+                <td><span lang="de">Musik- und Klanglautstärke, Vibration.</span><span lang="en">Music and sound volume, vibration.</span></td>
+              </tr>
+              <tr>
+                <td><span lang="de">Gerätekennung der App</span><span lang="en">App device key</span></td>
+                <td><span lang="de">Eine zufällige Kennung, die die App sich selbst gibt, um Spielstände auseinanderzuhalten. Sie ist keine Geräte-ID von Android und für uns nicht sichtbar.</span><span lang="en">A random identifier the app gives itself to tell save files apart. It is not an Android device ID and is not visible to us.</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="s3">
+        <h2 class="rule"><span class="num">03</span><span><span lang="de">Google-Konto und Cloud-Speicher</span><span lang="en">Google account and cloud save</span></span></h2>
+        <p>
+          <span lang="de">Ball Jump bietet dir an, dich mit deinem Google-Konto anzumelden. Das ist freiwillig — du kannst das Spiel vollständig ohne Anmeldung spielen, und im Menü genügt <em>Nicht jetzt</em>.</span>
+          <span lang="en">Ball Jump offers to sign you in with your Google account. This is optional — you can play the whole game without it, and <em>Not now</em> in the menu is enough.</span>
+        </p>
+
+        <h3><span lang="de">Was gesichert wird, wenn du angemeldet bist</span><span lang="en">What is backed up while you are signed in</span></h3>
+        <p>
+          <span lang="de">Dein Spielfortschritt wird dann zusätzlich zum Gerät in deinem Google-Konto gespeichert und beim nächsten Anmelden wieder abgerufen. Das betrifft dieselben Angaben, die auch lokal liegen: Highscore und Bestzeit, Münzen, freigeschaltete und ausgewählte Skins, dein Werbefortschritt für Skins sowie erworbene Inhalte aus dem Shop.</span>
+          <span lang="en">Your progress is then stored in your Google account in addition to the device, and retrieved again the next time you sign in. It covers the same items that are held locally: high score and best time, coins, unlocked and selected skins, your ad progress towards skins, and content purchased in the shop.</span>
+        </p>
+        <p>
+          <span lang="de">Der Zweck ist genau einer: dass ein Gerätewechsel oder eine Neuinstallation deinen Fortschritt nicht vernichtet. Diese Daten werden nicht ausgewertet, nicht mit Werbung verknüpft und nicht weitergegeben.</span>
+          <span lang="en">The purpose is exactly one: so that a new device or a reinstall does not destroy your progress. This data is not analysed, not linked to advertising and not passed on.</span>
+        </p>
+        <div class="callout">
+          <p>
+            <strong><span lang="de">Was wir dabei über dich erfahren</span><span lang="en">What we learn about you in the process</span></strong>
+          </p>
+          <p>
+            <span lang="de">Der Spielstand wird in dem Bereich deines Google-Kontos abgelegt, den Google für Spiele vorsieht. Wir sehen dabei kein Passwort und keine Kontodaten. Die App merkt sich lediglich eine Kennung des angemeldeten Kontos, um beim nächsten Start den richtigen Spielstand zu laden.</span>
+            <span lang="en">The save is placed in the area of your Google account that Google provides for games. We see no password and no account details. The app only remembers an identifier for the signed-in account, so it can load the right save next time.</span>
+          </p>
+        </div>
+
+        <h3><span lang="de">Angemeldet bleiben, und wieder abmelden</span><span lang="en">Staying signed in, and signing out</span></h3>
+        <p>
+          <span lang="de">Hast du dich einmal angemeldet, bleibst du angemeldet — auch nach dem Schließen des Spiels. Ball Jump stellt die Sitzung beim Start still wieder her, damit dich niemand bei jedem Öffnen erneut fragen muss.</span>
+          <span lang="en">Once you have signed in you stay signed in, including after closing the game. Ball Jump quietly restores the session at launch so that nobody has to be asked again every time.</span>
+        </p>
+        <p>
+          <span lang="de">Beendet wird das nur durch dich: in den <strong>Einstellungen</strong> unter <em>Google account</em>. Danach fragt das Spiel nicht mehr von selbst nach, und dein Spielstand auf dem Gerät bleibt unverändert erhalten.</span>
+          <span lang="en">Only you end that: in <strong>Settings</strong> under <em>Google account</em>. After that the game stops asking on its own, and your save on the device is left untouched.</span>
+        </p>
+        <p>
+          <span lang="de">Für die Verarbeitung im Google-Konto selbst gilt die <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Datenschutzerklärung von Google</a>.</span>
+          <span lang="en">Processing within the Google account itself is governed by the <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google Privacy Policy</a>.</span>
+        </p>
+      </section>
+
+      <section id="s4">
+        <h2 class="rule"><span class="num">04</span><span><span lang="de">Werbung</span><span lang="en">Advertising</span></span></h2>
+        <p>
+          <span lang="de">Ball Jump finanziert sich über Werbung und nutzt dafür <strong>Google AdMob</strong>. Es gibt zwei Arten: einen Banner am unteren Bildschirmrand und Videos, die du freiwillig ansiehst, um einen Ball freizuschalten oder nach einem Sturz weiterzuspielen.</span>
+          <span lang="en">Ball Jump is funded by advertising and uses <strong>Google AdMob</strong> for it. There are two kinds: a banner at the bottom of the screen, and videos you choose to watch to unlock a ball or to carry on after a fall.</span>
+        </p>
+        <p>
+          <span lang="de">Damit Anzeigen ausgeliefert und abgerechnet werden können, verarbeitet Google dabei Daten von deinem Gerät. Dazu gehören je nach deiner Einwilligung insbesondere:</span>
+          <span lang="en">To deliver and account for those ads, Google processes data from your device. Depending on your consent, this includes in particular:</span>
+        </p>
+        <ul>
+          <li><span lang="de">die Werbe-ID deines Android-Geräts,</span><span lang="en">your Android advertising ID,</span></li>
+          <li><span lang="de">technische Angaben zu Gerät, Betriebssystem und Netzwerk, einschließlich IP-Adresse,</span><span lang="en">technical details about the device, operating system and network, including IP address,</span></li>
+          <li><span lang="de">Angaben dazu, welche Anzeige wann eingeblendet und ob sie angesehen oder angetippt wurde.</span><span lang="en">records of which ad was shown when, and whether it was viewed or tapped.</span></li>
+        </ul>
+        <p>
+          <span lang="de">Diese Verarbeitung findet in der Verantwortung von Google statt. Was Google damit tut, steht in der <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Datenschutzerklärung von Google</a>. Wir selbst erhalten von Google nur zusammengefasste Statistiken darüber, wie oft Anzeigen ausgeliefert wurden — keine Daten, die sich einer Person zuordnen lassen.</span>
+          <span lang="en">This processing takes place under Google's responsibility. What Google does with it is set out in the <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google Privacy Policy</a>. We ourselves receive only aggregate statistics from Google about how often ads were delivered — no data that can be linked to a person.</span>
+        </p>
+        <div class="callout">
+          <p>
+            <strong><span lang="de">Einwilligung im EWR, in der Schweiz und im Vereinigten Königreich</span><span lang="en">Consent in the EEA, Switzerland and the UK</span></strong>
+          </p>
+          <p>
+            <span lang="de">Beim ersten Start zeigt Ball Jump einen Dialog von Googles <em>User Messaging Platform</em>. Erst deine Entscheidung dort bestimmt, ob personalisierte Werbung ausgeliefert werden darf. Lehnst du ab, siehst du weiterhin Werbung — dann aber nicht auf dich zugeschnitten.</span>
+            <span lang="en">On first launch, Ball Jump shows a dialog from Google's <em>User Messaging Platform</em>. Your choice there decides whether personalised advertising may be served. If you decline, you still see ads — just not tailored to you.</span>
+          </p>
+        </div>
+      </section>
+
+      <section id="s5">
+        <h2 class="rule"><span class="num">05</span><span><span lang="de">In-App-Käufe</span><span lang="en">In-app purchases</span></span></h2>
+        <p>
+          <span lang="de">Im Shop kannst du freiwillig Erweiterungen und Bälle kaufen. Die Zahlung läuft vollständig über <strong>Google Play</strong>. Deine Zahlungsdaten gibst du nur bei Google ein; wir sehen sie nicht.</span>
+          <span lang="en">You can optionally buy upgrades and balls in the shop. Payment is handled entirely by <strong>Google Play</strong>. You enter your payment details with Google only; we never see them.</span>
+        </p>
+        <p>
+          <span lang="de">Die App erhält von Google Play, welche Produkte zu deinem Google-Konto gehören, und schaltet sie frei. So lassen sich Käufe auch auf einem neuen Gerät wiederherstellen. Zur Abwicklung und Abrechnung zeigt uns Google in der Play Console Angaben zur Bestellung, zum Beispiel Bestellnummer, Produkt, Betrag, Datum und Land. Es gilt die <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Datenschutzerklärung von Google</a>.</span>
+          <span lang="en">Google Play tells the app which products belong to your Google account, and the app unlocks them. That is also how purchases are restored on a new device. For processing and accounting, Google shows us order details in the Play Console, such as order number, product, amount, date and country. The <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google Privacy Policy</a> applies.</span>
+        </p>
+      </section>
+
+      <section id="s6">
+        <h2 class="rule"><span class="num">06</span><span><span lang="de">Einwilligung ändern</span><span lang="en">Changing your consent</span></span></h2>
+        <p>
+          <span lang="de">Du kannst deine Entscheidung jederzeit ändern, ohne die App neu zu installieren:</span>
+          <span lang="en">You can change your decision at any time, without reinstalling the app:</span>
+        </p>
+        <ol>
+          <li><span lang="de">Öffne in Ball Jump die <strong>Einstellungen</strong>.</span><span lang="en">Open <strong>Settings</strong> in Ball Jump.</span></li>
+          <li><span lang="de">Wähle den Eintrag für die Privatsphäre-Optionen.</span><span lang="en">Choose the privacy options entry.</span></li>
+          <li><span lang="de">Der Dialog von Google öffnet sich erneut, und deine neue Auswahl gilt sofort.</span><span lang="en">Google's dialog opens again, and your new choice applies immediately.</span></li>
+        </ol>
+        <p>
+          <span lang="de">Der Eintrag erscheint nur, wenn in deiner Region eine Einwilligung erforderlich ist. Unabhängig davon kannst du die Werbe-ID in den Android-Einstellungen unter <em>Datenschutz &rarr; Werbung</em> zurücksetzen oder löschen.</span>
+          <span lang="en">The entry appears only where consent is required in your region. Independently of the app, you can reset or delete your advertising ID in the Android settings under <em>Privacy &rarr; Ads</em>.</span>
+        </p>
+      </section>
+
+      <section id="s7">
+        <h2 class="rule"><span class="num">07</span><span><span lang="de">Berechtigungen</span><span lang="en">Permissions</span></span></h2>
+        <div class="tablewrap">
+          <table class="datatable">
+            <thead>
+              <tr>
+                <th><span lang="de">Berechtigung</span><span lang="en">Permission</span></th>
+                <th><span lang="de">Wofür</span><span lang="en">Why</span></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>INTERNET</td>
+                <td><span lang="de">Anzeigen laden. Ohne Verbindung läuft das Spiel weiter, nur ohne Werbung.</span><span lang="en">Loading ads. Without a connection the game still runs, just without ads.</span></td>
+              </tr>
+              <tr>
+                <td>AD_ID</td>
+                <td><span lang="de">Zugriff auf die Werbe-ID, die AdMob zur Auslieferung und Abrechnung von Anzeigen benötigt.</span><span lang="en">Access to the advertising ID that AdMob needs to deliver and account for ads.</span></td>
+              </tr>
+              <tr>
+                <td>BILLING</td>
+                <td><span lang="de">Käufe über Google Play.</span><span lang="en">Purchases through Google Play.</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p>
+          <span lang="de">Ball Jump fordert keine weiteren Berechtigungen an — kein Standort, keine Kamera, kein Mikrofon, keine Kontakte, kein Zugriff auf deine Dateien.</span>
+          <span lang="en">Ball Jump requests no other permissions — no location, no camera, no microphone, no contacts, no access to your files.</span>
+        </p>
+      </section>
+
+      <section id="s8">
+        <h2 class="rule"><span class="num">08</span><span><span lang="de">Was wir nicht tun</span><span lang="en">What we don't do</span></span></h2>
+        <p>
+          <span lang="de">Diese Punkte stehen hier, weil sie bei Spielen häufig vorkommen und bei Ball Jump nicht zutreffen:</span>
+          <span lang="en">These points are listed because they are common in games and do not apply to Ball Jump:</span>
+        </p>
+        <ul>
+          <li><span lang="de">Kein Analyse- oder Tracking-SDK, keine Absturzberichte an Dritte.</span><span lang="en">No analytics or tracking SDK, no crash reports to third parties.</span></li>
+          <li><span lang="de">Keine sozialen Netzwerke, keine Login-Schaltflächen, kein Teilen an Plattformen.</span><span lang="en">No social networks, no login buttons, no sharing to platforms.</span></li>
+          <li><span lang="de">Kein Verkauf und keine Weitergabe von Daten an Datenhändler.</span><span lang="en">No selling or passing on of data to data brokers.</span></li>
+          <li><span lang="de">Keine Push-Benachrichtigungen und keine Werbe-E-Mails.</span><span lang="en">No push notifications and no marketing emails.</span></li>
+        </ul>
+      </section>
+
+      <section id="s9">
+        <h2 class="rule"><span class="num">09</span><span><span lang="de">Kinder</span><span lang="en">Children</span></span></h2>
+        <p>
+          <span lang="de">Ball Jump richtet sich nicht gezielt an Kinder unter 13 Jahren. Wir erheben wissentlich keine personenbezogenen Daten von Kindern. Die Werbung wird gemäß der im Google-Play-Eintrag hinterlegten Zielgruppe ausgeliefert.</span>
+          <span lang="en">Ball Jump is not directed at children under 13. We do not knowingly collect personal data from children. Advertising is served in line with the target audience declared in the Google Play listing.</span>
+        </p>
+        <p>
+          <span lang="de">Wenn du Elternteil oder Erziehungsberechtigte:r bist und glaubst, dass uns Daten eines Kindes vorliegen, schreib uns — wir gehen dem nach.</span>
+          <span lang="en">If you are a parent or guardian and believe we hold a child's data, write to us and we will look into it.</span>
+        </p>
+      </section>
+
+      <section id="s10">
+        <h2 class="rule"><span class="num">10</span><span><span lang="de">Deine Rechte</span><span lang="en">Your rights</span></span></h2>
+        <p>
+          <span lang="de">Nach der Datenschutz-Grundverordnung hast du das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung, Datenübertragbarkeit und Widerspruch. Außerdem kannst du dich bei einer Datenschutz-Aufsichtsbehörde beschweren.</span>
+          <span lang="en">Under the General Data Protection Regulation you have the right to access, rectification, erasure, restriction of processing, data portability and objection. You may also lodge a complaint with a data protection authority.</span>
+        </p>
+        <p>
+          <span lang="de">Eine Besonderheit hier: Außer den Bestellangaben zu Käufen, die Google uns zeigt, liegen uns keine personenbezogenen Daten über dich vor. Für die Daten, die im Rahmen der Werbung bei Google anfallen, ist Google die richtige Adresse — die Wege dorthin stehen in Googles Datenschutzerklärung.</span>
+          <span lang="en">One thing to note: apart from the order details for purchases that Google shows us, we hold no personal data about you. For the data arising at Google through advertising, Google is the right address — its privacy policy explains how to reach them.</span>
+        </p>
+      </section>
+
+      <section id="s11">
+        <h2 class="rule"><span class="num">11</span><span><span lang="de">Daten löschen</span><span lang="en">Deleting your data</span></span></h2>
+        <p>
+          <span lang="de">Weil alles lokal liegt, hast du die Löschung selbst in der Hand. Zwei Wege:</span>
+          <span lang="en">Because everything is local, deletion is in your hands. Two ways:</span>
+        </p>
+        <ul>
+          <li><span lang="de"><strong>App deinstallieren.</strong> Damit verschwindet der Spielstand vollständig.</span><span lang="en"><strong>Uninstall the app.</strong> That removes the save completely.</span></li>
+          <li><span lang="de"><strong>Speicher leeren.</strong> In den Android-Einstellungen unter <em>Apps &rarr; Ball Jump &rarr; Speicher</em>. Die App bleibt, der Fortschritt wird zurückgesetzt.</span><span lang="en"><strong>Clear storage.</strong> In the Android settings under <em>Apps &rarr; Ball Jump &rarr; Storage</em>. The app stays, the progress is reset.</span></li>
+        </ul>
+        <p>
+          <span lang="de">Beides entfernt nur die Daten auf dem Gerät. Warst du angemeldet, liegt zusätzlich eine Sicherung in deinem Google-Konto — sonst wäre die Anmeldung sinnlos. Diese Sicherung verwaltest du bei Google selbst: im Play-Games-Bereich deines Kontos unter den gespeicherten Spielständen. Wir können sie nicht für dich löschen, weil sie in deinem Konto liegt und nicht bei uns.</span>
+          <span lang="en">Both remove only the data on the device. If you were signed in, a backup also sits in your Google account — otherwise signing in would be pointless. You manage that backup at Google: in the Play Games area of your account, under saved games. We cannot delete it for you, because it lives in your account and not with us.</span>
+        </p>
+        <p>
+          <span lang="de">Wir können einen gelöschten Spielstand nicht wiederherstellen. Eine Kopie davon hatten wir zu keinem Zeitpunkt.</span>
+          <span lang="en">We cannot restore a deleted save. We never held a copy of it at any point.</span>
+        </p>
+      </section>
+
+      <section id="s12">
+        <h2 class="rule"><span class="num">12</span><span><span lang="de">Änderungen</span><span lang="en">Changes</span></span></h2>
+        <p>
+          <span lang="de">Wenn sich die App ändert, ändert sich diese Erklärung mit. Das Datum oben im Kopf sagt dir, welche Fassung du gerade liest. Bei wesentlichen Änderungen weisen wir in der App darauf hin.</span>
+          <span lang="en">When the app changes, this policy changes with it. The date in the header tells you which version you are reading. We will point out significant changes inside the app.</span>
+        </p>
+      </section>
+
+      <footer class="foot">
+        <p>
+          <span lang="de">Ball Jump &middot; Matthias Fischer &middot; <a href="mailto:support@matifyapps.de">support@matifyapps.de</a></span>
+          <span lang="en">Ball Jump &middot; Matthias Fischer &middot; <a href="mailto:support@matifyapps.de">support@matifyapps.de</a></span>
+        </p>
+      </footer>
+    </main>
+  </div>
+</div>
+
+<script>
+  (function () {
+    var root = document.documentElement;
+    var buttons = { de: document.getElementById('btn-de'), en: document.getElementById('btn-en') };
+
+    function apply(lang) {
+      root.setAttribute('data-lang', lang);
+      root.setAttribute('lang', lang);
+      buttons.de.setAttribute('aria-pressed', String(lang === 'de'));
+      buttons.en.setAttribute('aria-pressed', String(lang === 'en'));
+      try { localStorage.setItem('bj-privacy-lang', lang); } catch (e) { /* private window, storage blocked */ }
+    }
+
+    var stored = null;
+    try { stored = localStorage.getItem('bj-privacy-lang'); } catch (e) { /* ignore */ }
+
+    // A reader arriving from a German store listing should not have to switch,
+    // and neither should anyone else - so the browser decides when nothing was
+    // chosen before.
+    var initial = stored || ((navigator.language || 'de').toLowerCase().indexOf('de') === 0 ? 'de' : 'en');
+    apply(initial);
+
+    buttons.de.addEventListener('click', function () { apply('de'); });
+    buttons.en.addEventListener('click', function () { apply('en'); });
+  })();
+</script>
+</body>
+</html>
