@@ -222,7 +222,7 @@
     <div>
       <p class="eyebrow"><span lang="de">Datenschutzerklärung</span><span lang="en">Privacy Policy</span></p>
       <h1>Ball Jump</h1>
-      <p class="meta">com.matthiasfischer.balljump &middot; <span lang="de">Stand</span><span lang="en">Version</span> 2026-12-11</p>
+      <p class="meta">com.matthiasfischer.balljump &middot; <span lang="de">Stand</span><span lang="en">Version</span> 2026-12-12</p>
     </div>
     <div class="langswitch" role="group" aria-label="Sprache / Language">
       <button type="button" id="btn-de" aria-pressed="true">Deutsch</button>
@@ -262,8 +262,8 @@
           <li>
             <span class="tick" aria-hidden="true">✓</span>
             <span>
-              <span lang="de">Ball Jump nutzt Google Play Games. Bist du dort angemeldet, wird dein Fortschritt zusätzlich in deinem Google-Konto gesichert, und dein Highscore erscheint in der weltweiten Bestenliste. Ohne Play Games läuft das Spiel genauso.</span>
-              <span lang="en">Ball Jump uses Google Play Games. If you are signed in there, your progress is additionally backed up to your Google account and your high score appears on the global leaderboard. Without Play Games the game works just the same.</span>
+              <span lang="de">Ball Jump nutzt Google Play Games. Bist du dort angemeldet, wird dein Fortschritt zusätzlich in deinem Google-Konto gesichert. Für die weltweite Rangliste wählst du einen selbst ausgedachten Namen und ein Profilbild; beides und dein Highscore liegen auf unserem Ranglisten-Server und sind für alle Spieler sichtbar. Ohne Play Games läuft das Spiel genauso.</span>
+              <span lang="en">Ball Jump uses Google Play Games. If you are signed in there, your progress is additionally backed up to your Google account. For the global ranking you choose a made-up name and a profile picture; both, and your high score, are kept on our ranking server and are visible to all players. Without Play Games the game works just the same.</span>
             </span>
           </li>
           <li>
@@ -363,10 +363,18 @@
           </p>
         </div>
 
-        <h3><span lang="de">Weltweite Bestenliste</span><span lang="en">Global leaderboard</span></h3>
+        <h3><span lang="de">Weltweite Rangliste</span><span lang="en">Global ranking</span></h3>
         <p>
-          <span lang="de">Bist du angemeldet, wird nach jeder Runde dein Punktestand an die Bestenliste von Google Play Games gesendet, zusammen mit dem Ball, den du dabei getragen hast, und der Dauer der Runde. Andere Spieler sehen dort deinen besten Wert mit deinem Play-Games-Namen und Profilbild. Wer dein Profil sehen darf, stellst du in den Einstellungen von Play Games ein.</span>
-          <span lang="en">While you are signed in, your score is sent to the Google Play Games leaderboard after each run, together with the ball you wore and the length of the run. Other players see your best result there with your Play Games name and profile picture. Who may see your profile is set in the Play Games settings.</span>
+          <span lang="de">Die Rangliste im Spiel betreiben wir selbst, auf einem eigenen Server bei Google Cloud (Rechenzentrum in den USA; Google ist unter dem EU-US Data Privacy Framework zertifiziert). Beim ersten Start mit Play Games wählst du dafür einen Namen und ein Profilbild aus den Figuren und Bällen des Spiels (oder spielst mit <em>Not now</em> ohne Rangliste). Den Namen denkst du dir selbst aus; er muss nicht dein echter Name sein und sollte es auch nicht. Beides kannst du jederzeit im Hauptmenü oder in den Einstellungen ändern.</span>
+          <span lang="en">We run the in-game ranking ourselves, on our own server at Google Cloud (data centre in the USA; Google is certified under the EU-US Data Privacy Framework). The first time you start with Play Games, you choose a name and a profile picture from the game's characters and balls for it (or play without the ranking with <em>Not now</em>). You make the name up yourself; it does not have to be your real name, and it shouldn't be. You can change both at any time from the main menu or the settings.</span>
+        </p>
+        <p>
+          <span lang="de">Auf dem Server speichern wir: eine Kennung deines Play-Games-Kontos (die Google uns bei der Anmeldung bestätigt, damit niemand unter deinem Namen spielen kann), den gewählten Namen, das gewählte Bild, deinen besten Punktestand mit Dauer und Ball dieser Runde sowie den Zeitpunkt. Andere Spieler sehen deinen Namen, dein Bild, deinen Platz und diesen Bestwert. Deine E-Mail-Adresse, deinen echten Namen oder dein Google-Profilbild erhalten wir nicht. Zusätzlich wird dein Punktestand wie bisher an die Bestenliste von Google Play Games gesendet.</span>
+          <span lang="en">On the server we store: an identifier of your Play Games account (which Google confirms to us at sign-in, so nobody can play under your name), the name and picture you chose, your best score with the length and ball of that run, and when it was set. Other players see your name, your picture, your place and that best score. We do not receive your email address, your real name or your Google profile picture. Your score is also still sent to the Google Play Games leaderboard.</span>
+        </p>
+        <p>
+          <span lang="de">Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO: Die Rangliste ist eine Funktion des Spiels, die du mit der Wahl deines Namens nutzt. Die Daten bleiben gespeichert, solange dein Eintrag besteht; auf Wunsch löschen wir ihn (siehe Abschnitt 11).</span>
+          <span lang="en">The legal basis is Art. 6(1)(b) GDPR: the ranking is a feature of the game that you use by choosing your name. The data is kept as long as your entry exists; on request we delete it (see section 11).</span>
         </p>
 
         <h3><span lang="de">Angemeldet bleiben, und abmelden</span><span lang="en">Staying signed in, and signing out</span></h3>
@@ -504,16 +512,16 @@
           <span lang="en">Under the General Data Protection Regulation you have the right to access, rectification, erasure, restriction of processing, data portability and objection. You may also lodge a complaint with a data protection authority.</span>
         </p>
         <p>
-          <span lang="de">Eine Besonderheit hier: Außer den Bestellangaben zu Käufen, die Google uns zeigt, liegen uns keine personenbezogenen Daten über dich vor. Für die Daten, die im Rahmen der Werbung bei Google anfallen, ist Google die richtige Adresse — die Wege dorthin stehen in Googles Datenschutzerklärung.</span>
-          <span lang="en">One thing to note: apart from the order details for purchases that Google shows us, we hold no personal data about you. For the data arising at Google through advertising, Google is the right address — its privacy policy explains how to reach them.</span>
+          <span lang="de">Eine Besonderheit hier: Außer deinem Ranglisten-Eintrag (Abschnitt 03) und den Bestellangaben zu Käufen, die Google uns zeigt, liegen uns keine personenbezogenen Daten über dich vor. Für die Daten, die im Rahmen der Werbung bei Google anfallen, ist Google die richtige Adresse — die Wege dorthin stehen in Googles Datenschutzerklärung.</span>
+          <span lang="en">One thing to note: apart from your ranking entry (section 03) and the order details for purchases that Google shows us, we hold no personal data about you. For the data arising at Google through advertising, Google is the right address — its privacy policy explains how to reach them.</span>
         </p>
       </section>
 
       <section id="s11">
         <h2 class="rule"><span class="num">11</span><span><span lang="de">Daten löschen</span><span lang="en">Deleting your data</span></span></h2>
         <p>
-          <span lang="de">Weil alles lokal liegt, hast du die Löschung selbst in der Hand. Zwei Wege:</span>
-          <span lang="en">Because everything is local, deletion is in your hands. Two ways:</span>
+          <span lang="de">Dein Spielstand liegt lokal, die Löschung hast du selbst in der Hand. Zwei Wege:</span>
+          <span lang="en">Your save is local, so deleting it is in your hands. Two ways:</span>
         </p>
         <ul>
           <li><span lang="de"><strong>App deinstallieren.</strong> Damit verschwindet der Spielstand vollständig.</span><span lang="en"><strong>Uninstall the app.</strong> That removes the save completely.</span></li>
@@ -526,6 +534,11 @@
         <p>
           <span lang="de">Wir können einen gelöschten Spielstand nicht wiederherstellen. Eine Kopie davon hatten wir zu keinem Zeitpunkt.</span>
           <span lang="en">We cannot restore a deleted save. We never held a copy of it at any point.</span>
+        </p>
+        <h3 id="rangliste-loeschen"><span lang="de">Ranglisten-Eintrag löschen</span><span lang="en">Deleting your ranking entry</span></h3>
+        <p>
+          <span lang="de">Deinen Eintrag auf unserem Ranglisten-Server (Name, Bild, Bestwert und Kontokennung) kannst du jederzeit selbst löschen: Tippe im Hauptmenü auf deine Spieler-Karte (oder in den Einstellungen auf <em>Name &amp; picture</em>), scrolle ganz nach unten und tippe zweimal auf <em>Remove me from the ranking</em>. Der Eintrag wird sofort und vollständig gelöscht. Alternativ schreib uns an <a href="mailto:support@matifyapps.de?subject=Ball%20Jump%20Rangliste%20l%C3%B6schen">support@matifyapps.de</a> mit deinem Namen in der Rangliste; dann löschen wir ihn innerhalb von 30 Tagen und bestätigen es dir. Beim nächsten Start fragt das Spiel dich wieder nach Name und Bild; mit <em>Not now</em> spielst du ohne Rangliste weiter.</span>
+          <span lang="en">You can delete your entry on our ranking server (name, picture, best score and account identifier) yourself at any time: tap your player card in the main menu (or <em>Name &amp; picture</em> in the settings), scroll to the very bottom and tap <em>Remove me from the ranking</em> twice. The entry is deleted at once and completely. Alternatively, write to <a href="mailto:support@matifyapps.de?subject=Ball%20Jump%20delete%20ranking%20entry">support@matifyapps.de</a> with your name as shown in the ranking; we then delete it within 30 days and confirm it to you. The next time you start the game, it asks you for a name and picture again; with <em>Not now</em> you keep playing without the ranking.</span>
         </p>
       </section>
 
